@@ -43,10 +43,10 @@ const List<Student> students = [
   
   Student(
     id: '02',
-    name: 'Amira Ben Ali',
+    name: 'Donia khanfir',
     field: 'Étudiante en Informatique',
     bio: 'Étudiante motivée et curieuse, intéressée par le développement mobile, les technologies numériques et le travail collaboratif.',
-    email: 'amira.benali@gmail.com',
+    email: 'donia.khandir@gmail.com',
     github: 'amira-benali',
     linkedin: 'linkedin.com/in/amira-benali',
 
