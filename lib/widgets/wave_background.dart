@@ -10,16 +10,17 @@ class WaveBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned(
+                Positioned(
           left: -100,
-          bottom: -120,
+          bottom: -80,
           child: _oval(380, 230, AppColors.waveBlue.withValues(alpha: 0.7)),
         ),
         Positioned(
           right: -120,
-          bottom: -140,
+          bottom: -100,
           child: _oval(400, 250, AppColors.waveLilac.withValues(alpha: 0.6)),
         ),
+        
         child,
       ],
     );

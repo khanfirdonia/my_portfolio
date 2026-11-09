@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../data/students_data.dart';
-import '../widgets/planet.dart';
+import '../widgets/floating_planet.dart';
 import '../widgets/planet_card.dart';
+import '../widgets/twinkle_star.dart';
 import '../widgets/wave_background.dart';
 
 class GalaxyHomePage extends StatelessWidget {
   const GalaxyHomePage({super.key});
 
-  // Une couleur de planète par étudiante (même ordre que la liste students)
   static const List<Color> planetColors = [
     AppColors.planetBlue,
     AppColors.planetViolet,
@@ -28,26 +28,45 @@ class GalaxyHomePage extends StatelessWidget {
         child: SafeArea(
           child: Stack(
             children: [
-              // Petites étoiles décoratives
+              // Étoiles qui scintillent (durées différentes = pas synchronisées)
               const Positioned(
                 top: 150, left: 30,
-                child: Icon(Icons.auto_awesome, size: 18, color: AppColors.planetViolet),
+                child: TwinkleStar(size: 18, color: AppColors.planetViolet),
               ),
               const Positioned(
                 top: 60, right: 40,
-                child: Icon(Icons.auto_awesome, size: 22, color: AppColors.planetBlue),
+                child: TwinkleStar(
+                  size: 22,
+                  color: AppColors.planetBlue,
+                  duration: Duration(milliseconds: 2000),
+                ),
               ),
               const Positioned(
-                top: 330, right: 28,
-                child: Icon(Icons.auto_awesome, size: 14, color: AppColors.planetBlue),
+                top: 380, right: 28,
+                child: TwinkleStar(
+                  size: 14,
+                  color: AppColors.planetBlue,
+                  duration: Duration(milliseconds: 1200),
+                ),
+              ),
+              const Positioned(
+                top: 430, left: 40,
+                child: TwinkleStar(
+                  size: 12,
+                  color: AppColors.planetViolet,
+                  duration: Duration(milliseconds: 1800),
+                ),
               ),
 
-              // Contenu principal
               Positioned.fill(
                 child: Column(
                   children: [
                     const SizedBox(height: 16),
-                    const Planet(size: 80, color: AppColors.planetBlue),
+                    const FloatingPlanet(
+                      size: 80,
+                      color: AppColors.planetBlue,
+                      distance: 6,
+                    ),
                     const SizedBox(height: 12),
                     const Text(
                       'MyPortfolio\nUniverse',
@@ -64,12 +83,19 @@ class GalaxyHomePage extends StatelessWidget {
                       'Deux univers. Deux talents.',
                       style: TextStyle(fontSize: 15, color: AppColors.text),
                     ),
-                    const SizedBox(height: 28),
+                    const Spacer(),
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        Planet(size: 110, color: AppColors.planetBlue),
-                        Planet(size: 95, color: AppColors.planetViolet),
+                        FloatingPlanet(
+                          size: 120,
+                          color: AppColors.planetBlue,
+                        ),
+                        FloatingPlanet(
+                          size: 100,
+                          color: AppColors.planetViolet,
+                          duration: Duration(milliseconds: 3800),
+                        ),
                       ],
                     ),
                     const Spacer(),
@@ -104,7 +130,7 @@ class GalaxyHomePage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 48),
+                    const SizedBox(height: 72),
                   ],
                 ),
               ),
