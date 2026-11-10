@@ -6,6 +6,7 @@ import '../widgets/floating_planet.dart';
 import '../widgets/planet_card.dart';
 import '../widgets/twinkle_star.dart';
 import '../widgets/wave_background.dart';
+import 'action_choice_page.dart';
 
 class GalaxyHomePage extends StatelessWidget {
   const GalaxyHomePage({super.key});
@@ -16,9 +17,19 @@ class GalaxyHomePage extends StatelessWidget {
   ];
 
   void _openUniverse(BuildContext context, int index) {
-    // Temporaire : la vraie navigation arrive à l'étape 5
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Univers de ${students[index].name}')),
+    Navigator.push(
+      context,
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 700),
+        reverseTransitionDuration: const Duration(milliseconds: 500),
+        pageBuilder: (context, animation, secondaryAnimation) => ActionChoicePage(
+          student: students[index],
+          planetColor: planetColors[index],
+        ),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      ),
     );
   }
 
@@ -153,6 +164,7 @@ class GalaxyHomePage extends StatelessWidget {
                               child: PlanetCard(
                                 name: students[0].name,
                                 color: planetColors[0],
+                                heroTag: 'planet-${students[0].id}',
                                 onTap: () => _openUniverse(context, 0),
                               ),
                             ),
@@ -161,6 +173,7 @@ class GalaxyHomePage extends StatelessWidget {
                               child: PlanetCard(
                                 name: students[1].name,
                                 color: planetColors[1],
+                                heroTag: 'planet-${students[1].id}',
                                 onTap: () => _openUniverse(context, 1),
                               ),
                             ),
