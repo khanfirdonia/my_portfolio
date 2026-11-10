@@ -5,12 +5,14 @@ import 'planet.dart';
 class PlanetCard extends StatefulWidget {
   final String name;
   final Color color;
+  final String heroTag;
   final VoidCallback onTap;
 
   const PlanetCard({
     super.key,
     required this.name,
     required this.color,
+    required this.heroTag,
     required this.onTap,
   });
 
@@ -18,19 +20,9 @@ class PlanetCard extends StatefulWidget {
   State<PlanetCard> createState() => _PlanetCardState();
 }
 
-class PlanetCard extends StatefulWidget {
-  final String name;
-  final Color color;
-  final String heroTag;      // ← nouveau
-  final VoidCallback onTap;
+class _PlanetCardState extends State<PlanetCard> {
+  bool _pressed = false;
 
-  const PlanetCard({
-    super.key,
-    required this.name,
-    required this.color,
-    required this.heroTag,   // ← nouveau
-    required this.onTap,
-  });
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
@@ -62,7 +54,8 @@ class PlanetCard extends StatefulWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                    Hero(tag: widget.heroTag,
+                  Hero(
+                    tag: widget.heroTag,
                     child: Planet(size: 56, color: widget.color),
                   ),
                   const SizedBox(height: 12),

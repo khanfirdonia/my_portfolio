@@ -7,6 +7,7 @@ import '../widgets/planet.dart';
 import '../widgets/student_avatar.dart';
 import '../widgets/twinkle_star.dart';
 import '../widgets/wave_background.dart';
+import 'student_universe_page.dart';
 
 class ActionChoicePage extends StatelessWidget {
   final Student student;
@@ -63,7 +64,7 @@ class ActionChoicePage extends StatelessWidget {
                     children: [
                       const SizedBox(height: 56),
 
-                      // ── Avatar + planète qui arrive en vol (Hero) ──
+                      // ── Avatar (Hero) + planète qui arrive en vol (Hero) ──
                       SizedBox(
                         width: 170,
                         height: 160,
@@ -71,10 +72,13 @@ class ActionChoicePage extends StatelessWidget {
                           clipBehavior: Clip.none,
                           alignment: Alignment.center,
                           children: [
-                            StudentAvatar(
-                              student: student,
-                              color: planetColor,
-                              size: 140,
+                            Hero(
+                              tag: 'avatar-${student.id}',
+                              child: StudentAvatar(
+                                student: student,
+                                color: planetColor,
+                                size: 140,
+                              ),
                             ),
                             Positioned(
                               right: -30,
@@ -154,16 +158,26 @@ class ActionChoicePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 28),
 
-                      // ── Boutons ──
+                      // ── Bouton Explorer → Student Universe ──
                       AppearAnimation(
                         delay: const Duration(milliseconds: 500),
                         child: AppButton(
                           label: 'Explorer le portfolio',
                           icon: Icons.rocket_launch_rounded,
-                          onPressed: () => _showSoon(context, 'Student Universe : étape 6'),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => StudentUniversePage(
+                                student: student,
+                                planetColor: planetColor,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
+
+                      // ── Bouton Modifier → écran PIN (partie de Donia) ──
                       AppearAnimation(
                         delay: const Duration(milliseconds: 600),
                         child: AppButton(

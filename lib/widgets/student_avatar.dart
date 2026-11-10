@@ -26,37 +26,40 @@ class StudentAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      padding: EdgeInsets.all(size * 0.05),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Color.lerp(color, Colors.white, 0.65),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.3),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
+    return Material(
+      type: MaterialType.transparency,
       child: Container(
-        alignment: Alignment.center,
+        width: size,
+        height: size,
+        padding: EdgeInsets.all(size * 0.05),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color.lerp(color, Colors.white, 0.3)!, color],
-          ),
+          color: Color.lerp(color, Colors.white, 0.65),
+          boxShadow: [
+            BoxShadow(
+              color: color.withValues(alpha: 0.3),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
         ),
-        child: Text(
-          _initials,
-          style: TextStyle(
-            fontSize: size * 0.32,
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color.lerp(color, Colors.white, 0.3)!, color],
+            ),
+          ),
+          child: Text(
+            _initials,
+            style: TextStyle(
+              fontSize: size * 0.32,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
+            ),
           ),
         ),
       ),
