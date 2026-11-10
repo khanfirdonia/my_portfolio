@@ -7,6 +7,8 @@ import '../widgets/section_card.dart';
 import '../widgets/student_avatar.dart';
 import '../widgets/twinkle_star.dart';
 import '../widgets/wave_background.dart';
+import 'about_me_page.dart';
+import 'academic_journey_page.dart';
 
 class StudentUniversePage extends StatelessWidget {
   final Student student;
@@ -18,8 +20,33 @@ class StudentUniversePage extends StatelessWidget {
     required this.planetColor,
   });
 
-  void _openSection(BuildContext context, String message) {
-    // Temporaire : chaque section aura son écran (étapes 7, 8, 9)
+  // ── Navigation vers les sections ──
+  void _openAboutMe(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AboutMePage(
+          student: student,
+          planetColor: planetColor,
+        ),
+      ),
+    );
+  }
+
+  void _openAcademicJourney(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AcademicJourneyPage(
+          student: student,
+          planetColor: planetColor,
+        ),
+      ),
+    );
+  }
+
+  void _showSoon(BuildContext context, String message) {
+    // Temporaire : Skills (étape 9), Project Lab (Donia)
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
     );
@@ -153,25 +180,25 @@ class StudentUniversePage extends StatelessWidget {
                               label: 'About Me',
                               icon: Icons.person_rounded,
                               color: AppColors.primary,
-                              onTap: () => _openSection(context, 'About Me : étape 7'),
+                              onTap: () => _openAboutMe(context),
                             ),
                             SectionCard(
                               label: 'Academic\nJourney',
                               icon: Icons.school_rounded,
                               color: AppColors.title,
-                              onTap: () => _openSection(context, 'Academic Journey : étape 8'),
+                              onTap: () => _openAcademicJourney(context),
                             ),
                             SectionCard(
                               label: 'Skills',
                               icon: Icons.star_rounded,
                               color: AppColors.purple,
-                              onTap: () => _openSection(context, 'Skills : étape 9'),
+                              onTap: () => _showSoon(context, 'Skills : étape 9'),
                             ),
                             SectionCard(
                               label: 'Project Lab',
                               icon: Icons.folder_rounded,
                               color: AppColors.barBlue,
-                              onTap: () => _openSection(context, 'Project Lab : partie de Donia'),
+                              onTap: () => _showSoon(context, 'Project Lab : partie de Donia'),
                             ),
                           ],
                         ),
@@ -239,10 +266,14 @@ class StudentUniversePage extends StatelessWidget {
               ),
             ),
             const Divider(),
-            _drawerItem(context, Icons.person_rounded, 'About Me', 'About Me : étape 7'),
-            _drawerItem(context, Icons.school_rounded, 'Academic Journey', 'Academic Journey : étape 8'),
-            _drawerItem(context, Icons.star_rounded, 'Skills', 'Skills : étape 9'),
-            _drawerItem(context, Icons.folder_rounded, 'Project Lab', 'Project Lab : partie de Donia'),
+            _drawerItem(context, Icons.person_rounded, 'About Me',
+                () => _openAboutMe(context)),
+            _drawerItem(context, Icons.school_rounded, 'Academic Journey',
+                () => _openAcademicJourney(context)),
+            _drawerItem(context, Icons.star_rounded, 'Skills',
+                () => _showSoon(context, 'Skills : étape 9')),
+            _drawerItem(context, Icons.folder_rounded, 'Project Lab',
+                () => _showSoon(context, 'Project Lab : partie de Donia')),
             const Spacer(),
             const Divider(),
             ListTile(
@@ -260,7 +291,7 @@ class StudentUniversePage extends StatelessWidget {
     );
   }
 
-  Widget _drawerItem(BuildContext context, IconData icon, String label, String message) {
+  Widget _drawerItem(BuildContext context, IconData icon, String label, VoidCallback action) {
     return ListTile(
       leading: Icon(icon, color: AppColors.primary),
       title: Text(
@@ -268,8 +299,8 @@ class StudentUniversePage extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.title),
       ),
       onTap: () {
-        Navigator.pop(context);          // ferme le menu
-        _openSection(context, message);  // ouvre la section
+        Navigator.pop(context); // 1. ferme le menu
+        action();               // 2. lance l'action de la ligne
       },
     );
   }
