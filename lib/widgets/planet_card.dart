@@ -38,7 +38,7 @@ class PlanetCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Planet(size: 64, color: color, hasRing: false),
+                Planet(size: 56, color: widget.color),
                 const SizedBox(height: 12),
                 Text(
                   name,
