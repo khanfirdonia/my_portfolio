@@ -9,6 +9,7 @@ import '../widgets/twinkle_star.dart';
 import '../widgets/wave_background.dart';
 import 'about_me_page.dart';
 import 'academic_journey_page.dart';
+import 'skills_page.dart';
 
 class StudentUniversePage extends StatelessWidget {
   final Student student;
@@ -45,8 +46,20 @@ class StudentUniversePage extends StatelessWidget {
     );
   }
 
+  void _openSkills(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SkillsPage(
+          student: student,
+          planetColor: planetColor,
+        ),
+      ),
+    );
+  }
+
   void _showSoon(BuildContext context, String message) {
-    // Temporaire : Skills (étape 9), Project Lab (Donia)
+    // Temporaire : Project Lab (partie de Donia)
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
     );
@@ -192,7 +205,7 @@ class StudentUniversePage extends StatelessWidget {
                               label: 'Skills',
                               icon: Icons.star_rounded,
                               color: AppColors.purple,
-                              onTap: () => _showSoon(context, 'Skills : étape 9'),
+                              onTap: () => _openSkills(context),
                             ),
                             SectionCard(
                               label: 'Project Lab',
@@ -271,7 +284,7 @@ class StudentUniversePage extends StatelessWidget {
             _drawerItem(context, Icons.school_rounded, 'Academic Journey',
                 () => _openAcademicJourney(context)),
             _drawerItem(context, Icons.star_rounded, 'Skills',
-                () => _showSoon(context, 'Skills : étape 9')),
+                () => _openSkills(context)),
             _drawerItem(context, Icons.folder_rounded, 'Project Lab',
                 () => _showSoon(context, 'Project Lab : partie de Donia')),
             const Spacer(),
