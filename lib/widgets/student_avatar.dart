@@ -24,8 +24,33 @@ class StudentAvatar extends StatelessWidget {
         .toUpperCase();
   }
 
+  // Les initiales sur fond dégradé (si pas de photo)
+  Widget _buildInitials() {
+    return Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(color, Colors.white, 0.3)!, color],
+        ),
+      ),
+      child: Text(
+        _initials,
+        style: TextStyle(
+          fontSize: size * 0.32,
+          fontWeight: FontWeight.w900,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String? photo = student.photo;
+
     return Material(
       type: MaterialType.transparency,
       child: Container(
@@ -43,25 +68,17 @@ class StudentAvatar extends StatelessWidget {
             ),
           ],
         ),
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color.lerp(color, Colors.white, 0.3)!, color],
-            ),
-          ),
-          child: Text(
-            _initials,
-            style: TextStyle(
-              fontSize: size * 0.32,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-            ),
-          ),
-        ),
+        child: photo == null
+            ? _buildInitials()
+            : ClipOval(
+                child: Image.asset(
+                  photo,
+                  fit: BoxFit.cover,
+                  width: size,
+                  height: size,
+                  errorBuilder: (context, error, stackTrace) => _buildInitials(),
+                ),
+              ),
       ),
     );
   }

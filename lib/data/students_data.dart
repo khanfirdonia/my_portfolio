@@ -13,6 +13,7 @@ const List<Student> students = [
     email: 'nour.omrane@gmail.com',
     github: 'nour-omrane',
     linkedin: 'linkedin.com/in/nour-omrane',
+    photo: 'assets/images/nour.jpg',
 
     academicSteps: [
       AcademicStep(
