@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/skill.dart';
 import '../theme/app_colors.dart';
 
 class SkillBar extends StatelessWidget {
   final Skill skill;
   final IconData icon;
-  final Color color;            // couleur de l'icône
-  final List<Color> barColors;  // dégradé de la barre
-  final bool roundIcon;         // icône ronde (perso) ou carrée (technique)
+  final Color color; // couleur de l'icône
+  final List<Color> barColors; // dégradé de la barre
+  final bool roundIcon; // icône ronde (perso) ou carrée (technique)
 
   const SkillBar({
     super.key,
@@ -23,11 +24,11 @@ class SkillBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: AppColors.title.withValues(alpha: 0.06),
+            color: AppColors.textOf(context).withValues(alpha: 0.06),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -65,19 +66,19 @@ class SkillBar extends StatelessWidget {
                             skill.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.title,
+                              color: AppColors.textOf(context),
                             ),
                           ),
                         ),
                         Text(
                           '${(value * 100).round()} %',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
-                            color: AppColors.title,
+                            color: AppColors.textOf(context),
                           ),
                         ),
                       ],
@@ -87,7 +88,7 @@ class SkillBar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                       child: Container(
                         height: 10,
-                        color: AppColors.background,
+                        color: AppColors.backgroundOf(context),
                         alignment: Alignment.centerLeft,
                         child: FractionallySizedBox(
                           widthFactor: value,

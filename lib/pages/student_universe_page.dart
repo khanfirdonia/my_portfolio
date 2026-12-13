@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../widgets/theme_toggle.dart';
+
 import '../models/student.dart';
 import '../theme/app_colors.dart';
 import '../widgets/appear_animation.dart';
@@ -10,6 +13,7 @@ import '../widgets/wave_background.dart';
 import 'about_me_page.dart';
 import 'academic_journey_page.dart';
 import 'skills_page.dart';
+import 'project_lab_page.dart';
 
 class StudentUniversePage extends StatelessWidget {
   final Student student;
@@ -21,15 +25,13 @@ class StudentUniversePage extends StatelessWidget {
     required this.planetColor,
   });
 
-  // ── Navigation vers les sections ──
+  // Navigation vers les sections
   void _openAboutMe(BuildContext context) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => AboutMePage(
-          student: student,
-          planetColor: planetColor,
-        ),
+        builder: (context) =>
+            AboutMePage(student: student, planetColor: planetColor),
       ),
     );
   }
@@ -38,10 +40,8 @@ class StudentUniversePage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => AcademicJourneyPage(
-          student: student,
-          planetColor: planetColor,
-        ),
+        builder: (context) =>
+            AcademicJourneyPage(student: student, planetColor: planetColor),
       ),
     );
   }
@@ -50,18 +50,19 @@ class StudentUniversePage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SkillsPage(
-          student: student,
-          planetColor: planetColor,
-        ),
+        builder: (context) =>
+            SkillsPage(student: student, planetColor: planetColor),
       ),
     );
   }
 
-  void _showSoon(BuildContext context, String message) {
-    // Temporaire : Project Lab (partie de Donia)
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
+  void _openProjectLab(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            ProjectLabPage(student: student, planetColor: planetColor),
+      ),
     );
   }
 
@@ -79,12 +80,16 @@ class StudentUniversePage extends StatelessWidget {
           children: [
             Planet(size: 26, color: planetColor),
             const SizedBox(width: 6),
-            const Text(
-              'Student Universe',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: AppColors.title,
+            Expanded(
+              child: Text(
+                'Student Universe',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.textOf(context),
+                ),
               ),
             ),
           ],
@@ -106,11 +111,13 @@ class StudentUniversePage extends StatelessWidget {
           child: Stack(
             children: [
               const Positioned(
-                top: 70, right: 30,
+                top: 70,
+                right: 30,
                 child: TwinkleStar(size: 16, color: AppColors.planetViolet),
               ),
               const Positioned(
-                bottom: 140, left: 30,
+                bottom: 140,
+                left: 30,
                 child: TwinkleStar(
                   size: 14,
                   color: AppColors.planetBlue,
@@ -119,11 +126,16 @@ class StudentUniversePage extends StatelessWidget {
               ),
               Positioned.fill(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, kToolbarHeight + 8, 24, 32),
+                  padding: const EdgeInsets.fromLTRB(
+                    24,
+                    kToolbarHeight + 8,
+                    24,
+                    32,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // ── Avatar (Hero) + nom ──
+                      // Avatar et informations du profil
                       Row(
                         children: [
                           Hero(
@@ -142,19 +154,19 @@ class StudentUniversePage extends StatelessWidget {
                                 children: [
                                   Text(
                                     student.name,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 22,
                                       fontWeight: FontWeight.w900,
-                                      color: AppColors.title,
+                                      color: AppColors.textOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     student.field,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.text,
+                                      color: AppColors.textOf(context),
                                     ),
                                   ),
                                 ],
@@ -165,21 +177,21 @@ class StudentUniversePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 18),
 
-                      // ── Bio ──
+                      // Biographie
                       AppearAnimation(
                         delay: const Duration(milliseconds: 150),
                         child: Text(
                           student.bio,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             height: 1.5,
-                            color: AppColors.text,
+                            color: AppColors.textOf(context),
                           ),
                         ),
                       ),
                       const SizedBox(height: 24),
 
-                      // ── Grille des 4 sections ──
+                      // Grille des quatre sections
                       AppearAnimation(
                         delay: const Duration(milliseconds: 300),
                         child: GridView.count(
@@ -198,7 +210,7 @@ class StudentUniversePage extends StatelessWidget {
                             SectionCard(
                               label: 'Academic\nJourney',
                               icon: Icons.school_rounded,
-                              color: AppColors.title,
+                              color: AppColors.textOf(context),
                               onTap: () => _openAcademicJourney(context),
                             ),
                             SectionCard(
@@ -211,14 +223,14 @@ class StudentUniversePage extends StatelessWidget {
                               label: 'Project Lab',
                               icon: Icons.folder_rounded,
                               color: AppColors.barBlue,
-                              onTap: () => _showSoon(context, 'Project Lab : partie de Donia'),
+                              onTap: () => _openProjectLab(context),
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 28),
 
-                      // ── Bouton Retour ──
+                      // Bouton de retour
                       AppearAnimation(
                         delay: const Duration(milliseconds: 450),
                         child: Center(
@@ -230,12 +242,16 @@ class StudentUniversePage extends StatelessWidget {
                               style: TextStyle(fontWeight: FontWeight.w800),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.card,
-                              foregroundColor: AppColors.title,
+                              backgroundColor: AppColors.cardOf(context),
+                              foregroundColor: AppColors.textOf(context),
                               elevation: 4,
-                              shadowColor: AppColors.title.withValues(alpha: 0.2),
+                              shadowColor: AppColors.textOf(context)
+                                  .withValues(alpha: 0.2),
                               shape: const StadiumBorder(),
-                              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 28,
+                                vertical: 14,
+                              ),
                             ),
                           ),
                         ),
@@ -251,10 +267,10 @@ class StudentUniversePage extends StatelessWidget {
     );
   }
 
-  // ── Menu latéral ──
+  // Menu latéral
   Widget _buildDrawer(BuildContext context) {
     return Drawer(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.backgroundOf(context),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,10 +284,10 @@ class StudentUniversePage extends StatelessWidget {
                   Expanded(
                     child: Text(
                       student.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.title,
+                        color: AppColors.textOf(context),
                       ),
                     ),
                   ),
@@ -279,23 +295,47 @@ class StudentUniversePage extends StatelessWidget {
               ),
             ),
             const Divider(),
-            _drawerItem(context, Icons.person_rounded, 'About Me',
-                () => _openAboutMe(context)),
-            _drawerItem(context, Icons.school_rounded, 'Academic Journey',
-                () => _openAcademicJourney(context)),
-            _drawerItem(context, Icons.star_rounded, 'Skills',
-                () => _openSkills(context)),
-            _drawerItem(context, Icons.folder_rounded, 'Project Lab',
-                () => _showSoon(context, 'Project Lab : partie de Donia')),
+            _drawerItem(
+              context,
+              Icons.person_rounded,
+              'About Me',
+              () => _openAboutMe(context),
+            ),
+            _drawerItem(
+              context,
+              Icons.school_rounded,
+              'Academic Journey',
+              () => _openAcademicJourney(context),
+            ),
+            _drawerItem(
+              context,
+              Icons.star_rounded,
+              'Skills',
+              () => _openSkills(context),
+            ),
+            _drawerItem(
+              context,
+              Icons.folder_rounded,
+              'Project Lab',
+              () => _openProjectLab(context),
+            ),
+            const ThemeSwitchTile(),
             const Spacer(),
             const Divider(),
             ListTile(
-              leading: const Icon(Icons.public_rounded, color: AppColors.primary),
-              title: const Text(
-                'Retour à la galaxie',
-                style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.title),
+              leading: const Icon(
+                Icons.public_rounded,
+                color: AppColors.primary,
               ),
-              onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
+              title: Text(
+                'Retour à la galaxie',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textOf(context),
+                ),
+              ),
+              onTap: () =>
+                  Navigator.popUntil(context, (route) => route.isFirst),
             ),
             const SizedBox(height: 12),
           ],
@@ -304,16 +344,24 @@ class StudentUniversePage extends StatelessWidget {
     );
   }
 
-  Widget _drawerItem(BuildContext context, IconData icon, String label, VoidCallback action) {
+  Widget _drawerItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    VoidCallback action,
+  ) {
     return ListTile(
       leading: Icon(icon, color: AppColors.primary),
       title: Text(
         label,
-        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.title),
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: AppColors.textOf(context),
+        ),
       ),
       onTap: () {
-        Navigator.pop(context); // 1. ferme le menu
-        action();               // 2. lance l'action de la ligne
+        Navigator.pop(context);
+        action();
       },
     );
   }

@@ -11,9 +11,9 @@ const List<Student> students = [
     field: 'Étudiante en Informatique',
     bio: 'Étudiante en informatique passionnée par les nouvelles technologies, la gestion des systèmes d’information et le monde du digital. J’aime apprendre, travailler en équipe et découvrir de nouveaux défis.',
     email: 'nour.omrane@gmail.com',
-    github: 'nour-omrane',
+    github: 'omranenour-art',
     linkedin: 'linkedin.com/in/nour-omrane',
-    photo: 'assets/images/nour.jpg',
+    photo: 'assets/images/nour.png',
 
     academicSteps: [
       AcademicStep(
@@ -24,7 +24,7 @@ const List<Student> students = [
       ),
       AcademicStep(
         period: '2024',
-        title: 'Baccalauréat Sciences',
+        title: 'Baccalauréat Sciences expérimentales',
         school: 'Lycée en Tunisie',
       ),
     ],
@@ -47,9 +47,10 @@ const List<Student> students = [
     name: 'Donia khanfir',
     field: 'Étudiante en Informatique',
     bio: 'Étudiante motivée et curieuse, intéressée par le développement mobile, les technologies numériques et le travail collaboratif.',
-    email: 'donia.khandir@gmail.com',
-    github: 'amira-benali',
-    linkedin: 'linkedin.com/in/amira-benali',
+    email: 'khanfirdonia80@gmail.com',
+    github: 'khanfirdonia',
+    linkedin: 'linkedin.com/in/khanfirdonia',
+    photo: 'assets/images/donia.jpg',
 
     academicSteps: [
       AcademicStep(
@@ -60,7 +61,7 @@ const List<Student> students = [
       ),
       AcademicStep(
         period: '2024',
-        title: 'Baccalauréat Sciences',
+        title: 'Baccalauréat Sciences expérimentales',
         school: 'Lycée en Tunisie',
       ),
     ],

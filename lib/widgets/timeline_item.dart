@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/academic_step.dart';
 import '../theme/app_colors.dart';
 
 class TimelineItem extends StatelessWidget {
   final AcademicStep step;
   final Color color;
-  final bool isFirst;  // premier élément : pas de ligne au-dessus
-  final bool isLast;   // dernier élément : pas de ligne en dessous
+  final bool isFirst; // premier élément : pas de ligne au-dessus
+  final bool isLast; // dernier élément : pas de ligne en dessous
 
   const TimelineItem({
     super.key,
@@ -19,7 +20,7 @@ class TimelineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color lineColor = AppColors.planetBlue.withValues(alpha: 0.35);
-    final Color textColor = Color.lerp(color, AppColors.title, 0.35)!;
+    final Color textColor = Color.lerp(color, AppColors.textOf(context), 0.35)!;
 
     return IntrinsicHeight(
       child: Row(
@@ -40,7 +41,7 @@ class TimelineItem extends StatelessWidget {
                   height: 28,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.card,
+                    color: AppColors.cardOf(context),
                     border: Border.all(color: color, width: 3),
                     boxShadow: [
                       BoxShadow(
@@ -80,11 +81,11 @@ class TimelineItem extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: AppColors.card,
+                  color: AppColors.cardOf(context),
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.title.withValues(alpha: 0.06),
+                      color: AppColors.textOf(context).withValues(alpha: 0.06),
                       blurRadius: 18,
                       offset: const Offset(0, 6),
                     ),
@@ -104,28 +105,28 @@ class TimelineItem extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       step.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.title,
+                        color: AppColors.textOf(context),
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       step.school,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.text,
+                        color: AppColors.textOf(context),
                       ),
                     ),
                     if (step.detail != null) ...[
                       const SizedBox(height: 2),
                       Text(
                         step.detail!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.text,
+                          color: AppColors.textOf(context),
                         ),
                       ),
                     ],

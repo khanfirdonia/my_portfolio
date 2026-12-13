@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_colors.dart';
 
 class ContactTile extends StatelessWidget {
@@ -19,11 +20,11 @@ class ContactTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: AppColors.title.withValues(alpha: 0.06),
+            color: AppColors.textOf(context).withValues(alpha: 0.06),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -53,14 +54,18 @@ class ContactTile extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.title,
+                      color: AppColors.textOf(context),
                     ),
                   ),
                 ),
-                const Icon(Icons.open_in_new_rounded, size: 18, color: AppColors.text),
+                Icon(
+                  Icons.open_in_new_rounded,
+                  size: 18,
+                  color: AppColors.textOf(context),
+                ),
               ],
             ),
           ),

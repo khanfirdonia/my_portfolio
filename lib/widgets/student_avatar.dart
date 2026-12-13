@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/student.dart';
+import '../services/profile_photo_service.dart';
 
 class StudentAvatar extends StatelessWidget {
   final Student student;
@@ -13,18 +15,18 @@ class StudentAvatar extends StatelessWidget {
     this.size = 120,
   });
 
-  // "Nour Omrane" -> "NO"
   String get _initials {
-    final parts = student.name.trim().split(' ');
-    return parts
-        .where((p) => p.isNotEmpty)
-        .take(2)
-        .map((p) => p[0])
-        .join()
-        .toUpperCase();
+    final parts = student.name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .take(2);
+
+    final initials = parts.map((part) => part[0]).join().toUpperCase();
+
+    return initials.isEmpty ? '?' : initials;
   }
 
-  // Les initiales sur fond dégradé (si pas de photo)
   Widget _buildInitials() {
     return Container(
       alignment: Alignment.center,
@@ -47,10 +49,45 @@ class StudentAvatar extends StatelessWidget {
     );
   }
 
+  Widget _buildPhoto() {
+    final photo = student.photo;
+
+    if (photo == null || photo.isEmpty) {
+      return _buildInitials();
+    }
+
+    if (photo.startsWith(ProfilePhotoService.prefix)) {
+      final bytes = ProfilePhotoService.decodePhoto(photo);
+
+      if (bytes == null || bytes.isEmpty) {
+        return _buildInitials();
+      }
+
+      return Image.memory(
+        bytes,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        errorBuilder: (context, error, stackTrace) {
+          return _buildInitials();
+        },
+      );
+    }
+
+    return Image.asset(
+      photo,
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _buildInitials();
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final String? photo = student.photo;
-
     return Material(
       type: MaterialType.transparency,
       child: Container(
@@ -68,17 +105,7 @@ class StudentAvatar extends StatelessWidget {
             ),
           ],
         ),
-        child: photo == null
-            ? _buildInitials()
-            : ClipOval(
-                child: Image.asset(
-                  photo,
-                  fit: BoxFit.cover,
-                  width: size,
-                  height: size,
-                  errorBuilder: (context, error, stackTrace) => _buildInitials(),
-                ),
-              ),
+        child: ClipOval(child: _buildPhoto()),
       ),
     );
   }

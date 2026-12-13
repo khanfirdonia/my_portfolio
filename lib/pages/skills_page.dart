@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/skill.dart';
 import '../models/student.dart';
 import '../theme/app_colors.dart';
@@ -42,12 +43,12 @@ class SkillsPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         scrolledUnderElevation: 0,
-        title: const Text(
+        title: Text(
           'Skills',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w900,
-            color: AppColors.title,
+            color: AppColors.textOf(context),
           ),
         ),
       ),
@@ -56,11 +57,13 @@ class SkillsPage extends StatelessWidget {
           child: Stack(
             children: [
               const Positioned(
-                top: 80, right: 40,
+                top: 80,
+                right: 40,
                 child: TwinkleStar(size: 18, color: AppColors.planetViolet),
               ),
               const Positioned(
-                bottom: 120, right: 60,
+                bottom: 120,
+                right: 60,
                 child: TwinkleStar(
                   size: 14,
                   color: AppColors.planetBlue,
@@ -69,19 +72,28 @@ class SkillsPage extends StatelessWidget {
               ),
               Positioned.fill(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, kToolbarHeight + 8, 24, 40),
+                  padding: const EdgeInsets.fromLTRB(
+                    24,
+                    kToolbarHeight + 8,
+                    24,
+                    40,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ── Compétences techniques ──
                       AppearAnimation(
-                        child: _sectionTitle('Compétences techniques', technical.length),
+                        child: _sectionTitle(
+                          context,
+                          'Compétences techniques',
+                          technical.length,
+                        ),
                       ),
                       const SizedBox(height: 14),
                       if (technical.isEmpty)
-                        const Text(
+                        Text(
                           'Aucune compétence technique pour le moment.',
-                          style: TextStyle(color: AppColors.text),
+                          style: TextStyle(color: AppColors.textOf(context)),
                         ),
                       for (int i = 0; i < technical.length; i++)
                         Padding(
@@ -92,7 +104,10 @@ class SkillsPage extends StatelessWidget {
                               skill: technical[i],
                               icon: _iconFor(technical[i]),
                               color: AppColors.barBlue,
-                              barColors: const [AppColors.planetBlue, AppColors.barBlue],
+                              barColors: const [
+                                AppColors.planetBlue,
+                                AppColors.barBlue,
+                              ],
                             ),
                           ),
                         ),
@@ -101,13 +116,17 @@ class SkillsPage extends StatelessWidget {
                       // ── Compétences personnelles ──
                       AppearAnimation(
                         delay: const Duration(milliseconds: 300),
-                        child: _sectionTitle('Compétences personnelles', personal.length),
+                        child: _sectionTitle(
+                          context,
+                          'Compétences personnelles',
+                          personal.length,
+                        ),
                       ),
                       const SizedBox(height: 14),
                       if (personal.isEmpty)
-                        const Text(
+                        Text(
                           'Aucune compétence personnelle pour le moment.',
-                          style: TextStyle(color: AppColors.text),
+                          style: TextStyle(color: AppColors.textOf(context)),
                         ),
                       for (int i = 0; i < personal.length; i++)
                         Padding(
@@ -118,7 +137,10 @@ class SkillsPage extends StatelessWidget {
                               skill: personal[i],
                               icon: _iconFor(personal[i]),
                               color: AppColors.purple,
-                              barColors: const [AppColors.barLight, AppColors.planetBlue],
+                              barColors: const [
+                                AppColors.barLight,
+                                AppColors.planetBlue,
+                              ],
                               roundIcon: true,
                             ),
                           ),
@@ -135,15 +157,15 @@ class SkillsPage extends StatelessWidget {
   }
 
   // Titre de section avec un petit compteur
-  Widget _sectionTitle(String title, int count) {
+  Widget _sectionTitle(BuildContext context, String title, int count) {
     return Row(
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w900,
-            color: AppColors.title,
+            color: AppColors.textOf(context),
           ),
         ),
         const SizedBox(width: 8),
@@ -155,10 +177,10 @@ class SkillsPage extends StatelessWidget {
           ),
           child: Text(
             '$count',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w800,
-              color: AppColors.title,
+              color: AppColors.textOf(context),
             ),
           ),
         ),

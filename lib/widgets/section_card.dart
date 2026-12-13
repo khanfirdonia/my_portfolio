@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_colors.dart';
 
 class SectionCard extends StatefulWidget {
@@ -30,11 +31,11 @@ class _SectionCardState extends State<SectionCard> {
       curve: Curves.easeOut,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: AppColors.cardOf(context),
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: AppColors.title.withValues(alpha: 0.06),
+              color: AppColors.textOf(context).withValues(alpha: 0.06),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -64,10 +65,10 @@ class _SectionCardState extends State<SectionCard> {
                 Text(
                   widget.label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.title,
+                    color: AppColors.textOf(context),
                   ),
                 ),
               ],

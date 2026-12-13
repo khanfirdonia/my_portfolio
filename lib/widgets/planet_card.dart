@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_colors.dart';
 import 'planet.dart';
 
@@ -31,7 +32,7 @@ class _PlanetCardState extends State<PlanetCard> {
       curve: Curves.easeOut,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: AppColors.cardOf(context),
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -62,10 +63,10 @@ class _PlanetCardState extends State<PlanetCard> {
                   Text(
                     widget.name,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.title,
+                      color: AppColors.textOf(context),
                     ),
                   ),
                 ],
